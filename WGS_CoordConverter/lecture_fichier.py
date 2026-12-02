@@ -28,8 +28,9 @@ def _decode(raw):
     for enc in ("utf-8-sig", "cp1252"):
         try:
             return raw.decode(enc)
-        except UnicodeDecodeError:
-            continue
+        except UnicodeDecodeError as e:
+            last_error = e  # encodage suivant
+    del last_error
     return raw.decode("latin-1")
 
 
