@@ -1,18 +1,56 @@
 [general]
 name=WGS CoordConverter
 qgisMinimumVersion=3.22
-qgisMaximumVersion=3.99
-description=Convertit les coordonnées DD en DMS et, en option, en coordonnées projetées dans un SCR cible.
-about=Plugin pour convertir les coordonnées : DD → DMS et éventuellement reprojeter vers un SCR cible.
-    Auteur : OUEDRAOGO SALAM — Email : saam.odg@gmail.com — Contact : +225 0789431882
-version=1.2.4
-author=OUEDRAOGO SALAM
-email=saam.odg@gmail.com
+qgisMaximumVersion=4.99
+supportsQt6=True
+description=Convertit les coordonnées DD en DMS, calcule X/Y en TMCI-5.5 et, en option, reprojette dans un SCR cible.
+about=Convertit les coordonnées des entités d'une couche vectorielle et les écrit dans la table attributaire :
+    - degrés décimaux (lon_dd, lat_dd) et degrés-minutes-secondes (lon_dms, lat_dms) ;
+    - X/Y en TMCI-5.5 / ITRF2014 (x_tmci, y_tmci), calculés par défaut ;
+    - X/Y dans un SCR cible au choix (x_proj, y_proj).
+    Pour une couche de lignes ou de polygones, les sommets numérotés sont exportés automatiquement dans le dossier de sortie choisi : CSV des sommets, GPKG et DXF de la couche et de ses sommets dans le SCR cible (TMCI-5.5 si aucun SCR cible).
+    Entrée au choix : une couche du projet, ou directement un fichier CSV / TXT / Excel / ODS (sans le charger dans QGIS) ; les coordonnées DMS (06°39'46,50"), degrés décimaux ou projetées sont reconnues, virgule ou point décimal, hémisphère indiqué dans la valeur ou dans l'en-tête (« longitude ouest »).
+    Entrée au choix : couche du projet, fichier, saisie directe des points (collage depuis Excel) ou dossier entier de fichiers (récapitulatif CSV).
+    Surfaces au format foncier « ha a ca », distances et gisements (grades et degrés) entre bornes, export KMZ pour Google Earth.
+    Dès qu'un dossier de sortie est choisi, les points sont exportés en CSV, GPKG et DXF (noms des points) dans le SCR cible ou en TMCI-5.5. Une case permet de n'exporter que les champs issus de la conversion, sans les champs d'origine de la couche.
+    Depuis un fichier, les points sont aussi reliés automatiquement en polygones (un par parcelle si une colonne Parcelle est indiquée) dans l'ordre de leurs numéros (B1, B2… B10) : surface (m², ha), périmètre, distances entre bornes, exportés en CSV, GPKG et DXF.
+    Les exports des lignes et polygones donnent la surface, le périmètre ou la longueur, et la distance de chaque sommet au suivant.
+    Compatible QGIS 3.22 à QGIS 4.
+    Auteur : World Geomatic Solution (Ouedraogo Salam)
+    Email : worldgeomaticsolutions@gmail.com
+    Téléphone : +225 0574250158
+version=1.3.0
+author=World Geomatic Solution (Ouedraogo Salam)
+email=worldgeomaticsolutions@gmail.com
 category=Vector
-tags=coordinates,conversion,DMS,DD,projection
+tags=coordinates,conversion,DMS,DD,projection,vertices,TMCI,DXF,CSV
 homepage=https://github.com/SAMODG96/WGS_CoordConverter
 tracker=https://github.com/SAMODG96/WGS_CoordConverter/issues
 repository=https://github.com/SAMODG96/WGS_CoordConverter
 icon=icon.svg
 experimental=False
 deprecated=False
+changelog=
+    1.3.0
+    - Compatibilité QGIS 4 / Qt6 (QGIS 3.22 minimum conservé).
+    - DMS : l'arrondi ne produit plus 60" ni 60' (report sur les minutes et les degrés).
+    - Couche déjà en édition : les modifications de l'utilisateur ne sont plus enregistrées ni annulées.
+    - Couche en lecture seule ou sans droit de modification : nouvelle couche créée au lieu d'une erreur.
+    - Nouvelle couche : entités sans géométrie, Z/M et SCR personnalisés conservés ; plus de champs en double.
+    - Annulation : aucune modification conservée.
+    - Coordonnées X/Y en TMCI-5.5 / ITRF2014 calculées par défaut (champs x_tmci, y_tmci ; case décochable).
+    - Lignes et polygones (automatique) : dossier de sortie obligatoire ; sommets numérotés exportés en CSV (;) avec coordonnées DD / DMS / TMCI / SCR cible ; couche et sommets exportés en GPKG et DXF dans le SCR cible (TMCI-5.5 si aucun SCR cible), puis chargés dans QGIS ; aucun fichier existant n'est écrasé.
+    - Entrée par fichier CSV / TXT / Excel / ODS : colonnes de coordonnées proposées automatiquement, DMS / DD / projeté reconnus, couche de points créée et CSV des résultats dans le dossier de sortie.
+    - Fichier : polygone automatique reliant les points dans l'ordre des numéros (tri naturel), surface / périmètre, contour croisé signalé ; dossier de sortie obligatoire.
+    - Plusieurs parcelles dans un fichier : colonne Parcelle (devinée), un polygone par parcelle, surface totale et détail par parcelle, nom de la parcelle dans le DXF (calque PARCELLES) ; parcelles de moins de 3 points signalées.
+    - Exports lignes / polygones : surface_m2, surface_ha, perimetre_m ou longueur_m ; dist_suiv (distance au sommet suivant) ; noms des bornes dans le DXF.
+    - Points (couche ou fichier) : export CSV, GPKG et DXF (noms des points) dès qu'un dossier de sortie est choisi ; en entrée fichier, la couche GPKG des points est chargée.
+    - Option « Exporter uniquement les champs de la conversion » : CSV et GPKG sans les champs d'origine de la couche (points, sommets, lignes, polygones).
+    - Contenance au format foncier (champ contenance : « 31 ha 25 a 97 ca »), aussi dans les messages.
+    - Gisement de chaque borne vers la suivante : gisement_gr (grades) et gisement_dms (degrés).
+    - Export KMZ (Google Earth) des points, contours et bornes, avec surface, contenance et coordonnées.
+    - Saisie directe des points dans un tableau (collage depuis Excel avec Ctrl+V) ; sans dossier de sortie, couches temporaires.
+    - Traitement d'un dossier entier de fichiers : colonnes devinées par fichier, fichiers illisibles ignorés et signalés, récapitulatif CSV.
+    - Une seule barre de progression pour tout le traitement (conversion, fichiers, dossier entier) et un message final court (« Exporté avec succès. »), avec seulement les remarques utiles.
+    - Option : entités sélectionnées uniquement.
+    - Les options et le SCR cible sont mémorisés.
