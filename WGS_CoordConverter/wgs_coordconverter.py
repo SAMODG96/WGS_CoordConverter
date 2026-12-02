@@ -8,7 +8,6 @@ import math
 import os
 import re
 import zipfile
-from xml.sax.saxutils import escape as _xml_escape
 
 from qgis.PyQt.QtCore import Qt
 from qgis.PyQt.QtWidgets import (QAction, QDialog, QVBoxLayout, QHBoxLayout, QLabel,
@@ -820,8 +819,13 @@ KMZ_DESC_FIELDS = (("parcelle", "Parcelle", 0), ("borne", "Borne", 0), ("surface
 _KML_STYLES = """<Style id="contour"><LineStyle><color>ff0000ff</color><width>2</width></LineStyle>
 <PolyStyle><color>330000ff</color></PolyStyle></Style>
 <Style id="borne"><IconStyle><scale>0.7</scale><Icon>
-<href>http://maps.google.com/mapfiles/kml/shapes/placemark_circle.png</href></Icon></IconStyle>
+<href>https://maps.google.com/mapfiles/kml/shapes/placemark_circle.png</href></Icon></IconStyle>
 <LabelStyle><scale>0.8</scale></LabelStyle></Style>"""
+
+
+def _xml_escape(text):
+    """Échappe &, < et > pour le KML."""
+    return str(text).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
 def _is_null(v):
@@ -965,8 +969,8 @@ def export_line_polygon(layer, folder, src_crs, out_crs, crs_label, tf_wgs, tf_t
             try:
                 if os.path.exists(path):
                     os.remove(path)
-            except OSError:
-                pass
+            except OSError as e:
+                QgsMessageLog.logMessage(f"Suppression impossible : {path} ({e})", LOG_TAG, MSG_WARNING)
 
     try:
         res = _export_line_polygon(layer, src_crs, out_crs, crs_label, tf_wgs, tf_tgt, tf_tmci,
@@ -1052,8 +1056,8 @@ def _remove_files(paths):
             try:
                 if os.path.exists(path + extra):
                     os.remove(path + extra)
-            except OSError:
-                pass
+            except OSError as e:
+                QgsMessageLog.logMessage(f"Suppression impossible : {path} ({e})", LOG_TAG, MSG_WARNING)
 
 
 def export_points(layer, folder, out_crs, crs_label, label_field=None, only_conv=False,
