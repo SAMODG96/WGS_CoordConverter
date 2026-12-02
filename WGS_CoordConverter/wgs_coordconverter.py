@@ -533,7 +533,8 @@ def vertex_distances(geom, verts, tf_dist):
         items = groups[key]
         try:
             xy = [tf_dist.transform(QgsPointXY(p.x(), p.y())) for _n, p in items]
-        except Exception:
+        except Exception as e:
+            QgsMessageLog.logMessage(f"Distances non calculées pour un anneau : {e}", LOG_TAG, MSG_WARNING)
             continue
         ring_closed = closed[k] if k < len(closed) else False
         for i, (num, _p) in enumerate(items):
@@ -894,7 +895,8 @@ def export_kmz(path, title, groups):
             g = QgsGeometry(g)
             try:
                 g.transform(tf)
-            except Exception:
+            except Exception as e:
+                QgsMessageLog.logMessage(f"KMZ : entité {f.id()} non reprojetée ({e})", LOG_TAG, MSG_WARNING)
                 continue
             kg = _kml_geometry(g)
             if not kg:

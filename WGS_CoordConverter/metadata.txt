@@ -2,7 +2,6 @@
 name=WGS CoordConverter
 qgisMinimumVersion=3.22
 qgisMaximumVersion=4.99
-supportsQt6=True
 description=Converts coordinates (DD, DMS, TMCI-5.5, any target CRS) and exports points, vertices, lines and polygons to CSV, GeoPackage, DXF and KMZ.
 about=Converts the coordinates of a vector layer and writes them to the attribute table:
     - decimal degrees (lon_dd, lat_dd) and degrees-minutes-seconds (lon_dms, lat_dms);
@@ -18,7 +17,7 @@ about=Converts the coordinates of a vector layer and writes them to the attribut
     Author: World Geomatic Solution (Ouedraogo Salam)
     Email: worldgeomaticsolutions@gmail.com
     Phone: +225 0574250158
-version=1.3.0
+version=1.3.1
 author=World Geomatic Solution (Ouedraogo Salam)
 email=worldgeomaticsolutions@gmail.com
 category=Vector
@@ -30,6 +29,9 @@ icon=icon.svg
 experimental=False
 deprecated=False
 changelog=
+    1.3.1
+    - Plugin repository security scan: no more silent try/except/continue (errors are logged).
+    - Obsolete supportsQt6 flag removed (QGIS 4 compatibility given by qgisMaximumVersion=4.99).
     1.3.0
     - Compatibilité QGIS 4 / Qt6 (QGIS 3.22 minimum conservé).
     - DMS : l'arrondi ne produit plus 60" ni 60' (report sur les minutes et les degrés).
